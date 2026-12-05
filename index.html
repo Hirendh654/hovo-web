@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOVO | Document Hub by HIRENDRAVAASAN C</title>
+    <style>
+        /* Futuristic Dark Theme Variables */
+        :root {
+            --bg-dark: #07090e;
+            --card-bg: #101522;
+            --neon-cyan: #00f3ff;
+            --neon-purple: #bc13fe;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(188, 19, 254, 0.12), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(0, 243, 255, 0.12), transparent 25%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        /* Header & Futuristic Symbol */
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            max-width: 800px;
+        }
+
+        .futuristic-symbol {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 1.2rem auto;
+            filter: drop-shadow(0 0 12px var(--neon-cyan));
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* Main Container */
+        .container {
+            width: 100%;
+            max-width: 850px;
+            display: grid;
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            margin-bottom: 1.2rem;
+            color: var(--neon-cyan);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Search Section */
+        .search-box {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(7, 9, 14, 0.8);
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: border 0.3s, box-shadow 0.3s;
+        }
+
+        .search-box:focus {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 12px rgba(0, 243, 255, 0.3);
+        }
+
+        /* Upload Section */
+        .upload-area {
+            border: 2px dashed rgba(188, 19, 254, 0.5);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(188, 19, 254, 0.03);
+        }
+
+        .upload-area:hover {
+            border-color: var(--neon-cyan);
+            background: rgba(0, 243, 255, 0.05);
+        }
+
+        .upload-btn {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 10px 24px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+            color: #07090e;
+            font-weight: bold;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .upload-btn:hover {
+            opacity: 0.9;
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        /* Document List */
+        .doc-list {
+            list-style: none;
+            margin-top: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .doc-item {
+            background: rgba(255, 255, 255, 0.04);
+            padding: 12px 16px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 3px solid var(--neon-purple);
+        }
+
+        .doc-name {
+            font-weight: 500;
+        }
+
+        .doc-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Footer / Contact Section */
+        footer {
+            margin-top: 4rem;
+            text-align: center;
+            padding: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+            max-width: 850px;
+        }
+
+        .contact-link {
+            color: var(--neon-cyan);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: text-shadow 0.3s;
+        }
+
+        .contact-link:hover {
+            text-shadow: 0 0 10px var(--neon-cyan);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <!-- Custom Futuristic Geometric Emblem -->
+        <svg class="futuristic-symbol" viewBox="0 0 100 100" fill="none" xmlns="http://w3.org">
+            <polygon points="50,5 93,27.5 93,72.5 50,95 7,72.5 7,27.5" stroke="url(#grad1)" stroke-width="3" fill="rgba(0, 243, 255, 0.05)"/>
+            <polygon points="50,18 80,35 80,65 50,82 20,65 20,35" stroke="#bc13fe" stroke-width="2" stroke-dasharray="4 4"/>
+            <circle cx="50" cy="50" r="14" stroke="#00f3ff" stroke-width="3"/>
+            <circle cx="50" cy="50" r="5" fill="#bc13fe"/>
+            <line x1="50" y1="5" x2="50" y2="36" stroke="#00f3ff" stroke-width="2"/>
+            <line x1="50" y1="64" x2="50" y2="95" stroke="#00f3ff" stroke-width="2"/>
+            <defs>
+                <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#00f3ff"/>
+                    <stop offset="100%" stop-color="#bc13fe"/>
+                </linearGradient>
+            </defs>
+        </svg>
+
+        <h1>WELCOME TO HOVO</h1>
+        <p class="subtitle">BY HIRENDRAVAASAN C</p>
+    </header>
+
+    <main class="container">
+        <!-- Search Documents Section -->
+        <section class="card">
+            <h2>🔍 Search Documents</h2>
+            <input type="text" id="searchInput" class="search-box" placeholder="Type document name to search..." onkeyup="filterDocuments()">
+            <ul id="docList" class="doc-list">
+                <!-- Sample Pre-loaded Documents -->
+                <li class="doc-item">
+                    <span class="doc-name">HOVO_Project_Blueprint.pdf</span>
+                    <span class="doc-meta">PDF • 2.4 MB</span>
+                </li>
+                <li class="doc-item">
+                    <span class="doc-name">System_Architecture_2026.docx</span>
+                    <span class="doc-meta">DOCX • 1.1 MB</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Upload Document Section -->
+        <section class="card">
+            <h2>☁️ Upload Document</h2>
+            <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+                <p>Click here to select a document from your device</p>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 5px;">Supports PDF, DOCX, TXT, PNG, JPG</p>
+                <button type="button" class="upload-btn">Choose File</button>
+                <input type="file" id="fileInput" multiple onchange="handleFileUpload(event)">
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p style="color: var(--text-muted); margin-bottom: 8px;">Need assistance or want to collaborate?</p>
+        <p>Contact Us: <a href="mailto:hovo@gmail.com" class="contact-link">hovo@gmail.com</a></p>
+    </footer>
+
+    <script>
+        // Handle adding uploaded files to the document list
+        function handleFileUpload(event) {
+            const files = event.target.files;
+            const docList = document.getElementById('docList');
+
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                const fileSize = (file.size / (1024 * 1024)).toFixed(2) + ' MB';
+                const fileExt = file.name.split('.').pop().toUpperCase();
+
+                const li = document.createElement('li');
+                li.className = 'doc-item';
+                li.innerHTML = `
+                    <span class="doc-name">${file.name}</span>
+                    <span class="doc-meta">${fileExt} • ${fileSize} (Uploaded)</span>
+                `;
+                docList.prepend(li);
+            }
+        }
+
+        // Filter documents based on search input
+        function filterDocuments() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const items = document.querySelectorAll('.doc-item');
+
+            items.forEach(item => {
+                const text = item.querySelector('.doc-name').textContent.toLowerCase();
+                item.style.display = text.includes(query) ? 'flex' : 'none';
+            });
+        }
+    </script>
+
+</body>
+</html>
